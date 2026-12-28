@@ -278,10 +278,17 @@
   }
   @media (max-width:430px){
     .pageframe{inset:5px}
-    .emblem{width:34px;height:34px;vertical-align:-8px;margin-inline-end:9px}
+    .emblem{width:34px;height:34px;vertical-align:-8px;margin-inline-end:9px;padding:6px}
     .runes{gap:12px}
     .ico.subj{font-size:13.5px;margin-inline-end:5px}
     .ico.item{font-size:11.5px;margin-inline-end:5px}
+    .eyebrow{font-size:9.5px;letter-spacing:.2em;gap:9px}
+    .exrow{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"d s" "d c";
+      row-gap:5px;column-gap:10px;align-items:start}
+    .exrow .d{grid-area:d;margin-top:1px}
+    .exrow .s{grid-area:s}
+    .exrow .c{grid-area:c;justify-self:start}
+    .exrow .s b{line-height:1.4}
   }
 
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
