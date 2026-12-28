@@ -87,7 +87,9 @@
 
   footer{padding:22px 0 40px;color:var(--ink-3);font-size:12.5px}
   footer p{margin:6px 0}
-  .jump{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;-webkit-overflow-scrolling:touch}
+  .jump{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;-ms-overflow-style:none}
+  .jump::-webkit-scrollbar{display:none}
   .jump a{flex:0 0 auto;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;
     padding:7px 12px;font-size:12px;font-weight:800;color:var(--ink-2)}
   .jump a.on{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff}
@@ -139,7 +141,7 @@
   <div id="days"></div>
 
   <footer>
-    <p>المحاضرات والبنوك من <a href="https://hossam091.github.io/study-hub/">Study Hub</a>. مواعيد الامتحانات من جدول الامتحانات اللي عندك في نوتيون (١٦ ديسمبر) — كلهم ١٠:٠٠ لـ ١٢:٠٠.</p>
+    <p>المحاضرات والبنوك من <a href="https://hossam091.github.io/study-hub/">Study Hub</a>. مواعيد الامتحانات من جدول الامتحانات اللي عندك في نوتيون (١٦ ديسمبر) — كلهم الساعة ١٠ الصبح لـ ١٢.</p>
     <p>ملاحظة: الجدول ده مش موجود على الـLMS (تقويم يناير فاضي)، فلو الكلية نزّلت جدول تاني راجع المواعيد قبله.</p>
     <p>بنك أسئلة موجود لـ SE (٨٦) و LA (١٥٠) و DC (٣٠٤). Arch و DM و DSA عندهم سكاشن بس لسه من غير أسئلة.</p>
   </footer>
@@ -168,7 +170,7 @@ const EXAMS = [
 ];
 
 const PLAN = [
-  {d:'2026-12-29', day:'الثلاثاء ٢٩ ديسمبر', type:'study', hrs:'٣.٥ س',
+  {d:'2026-12-29', day:'الثلاثاء ٢٩ ديسمبر', type:'study', hrs:'٣.٥ ساعة',
    title:'هندسة البرمجيات · محاضرات ١–٣', sub:'أول مادة امتحانها، فبتبدأ من النهاردة',
    items:[
      {t:'محاضرة ١ · Introduction to Software Engineering', u:L('se','01-introduction-to-software-engineering.html')},
@@ -177,7 +179,7 @@ const PLAN = [
      {t:'٢٠ سؤال من بنك SE', u:Q.se, n:'الأسئلة اللي على المحاضرات ١–٣'}
    ]},
 
-  {d:'2026-12-30', day:'الأربعاء ٣٠ ديسمبر', type:'study', hrs:'٣.٥ س',
+  {d:'2026-12-30', day:'الأربعاء ٣٠ ديسمبر', type:'study', hrs:'٣.٥ ساعة',
    title:'هندسة البرمجيات · محاضرات ٤–٦', sub:'هنا بيبدأ UML والـuse case',
    items:[
      {t:'محاضرة ٤ · Incremental, Spiral, Agile & DevOps', u:L('se','04-incremental-spiral-agile-and-devops.html')},
@@ -186,7 +188,7 @@ const PLAN = [
      {t:'٢٠ سؤال من بنك SE', u:Q.se, n:'ركّز على المتطلبات والـuse case'}
    ]},
 
-  {d:'2026-12-31', day:'الخميس ٣١ ديسمبر', type:'study', hrs:'٣.٥ س',
+  {d:'2026-12-31', day:'الخميس ٣١ ديسمبر', type:'study', hrs:'٣.٥ ساعة',
    title:'هندسة البرمجيات · محاضرات ٧–٨', sub:'+ محاضرة واحدة من الجبر بالليل',
    items:[
      {t:'محاضرة ٧ · Use Case Description & Software Design', u:L('se','07-use-case-description-and-software-design.html')},
@@ -195,7 +197,7 @@ const PLAN = [
      {t:'بالليل: الجبر الخطي — محاضرة ١ · Systems of Linear Equations', u:L('la','01-systems-of-linear-equations.html'), n:'ساعة واحدة بس، عشان الجبر ملوش غير يوم ونص'}
    ]},
 
-  {d:'2027-01-01', day:'الجمعة ١ يناير', type:'study', hrs:'٣.٥ س',
+  {d:'2027-01-01', day:'الجمعة ١ يناير', type:'study', hrs:'٣.٥ ساعة',
    title:'هندسة البرمجيات · محاضرات ٩–١٠', sub:'+ محاضرة تانية من الجبر',
    items:[
      {t:'محاضرة ٩ · Activity Diagrams', u:L('se','09-activity-diagrams.html')},
@@ -204,7 +206,7 @@ const PLAN = [
      {t:'بالليل: الجبر الخطي — محاضرة ٢ · Echelon Forms & Solutions', u:L('la','02-echelon-forms-and-solutions.html')}
    ]},
 
-  {d:'2027-01-02', day:'السبت ٢ يناير', type:'review', hrs:'٤ س',
+  {d:'2027-01-02', day:'السبت ٢ يناير', type:'review', hrs:'٤ ساعات',
    title:'مراجعة هندسة البرمجيات', sub:'يوم مراجعة كامل، مفيش محاضرة جديدة',
    items:[
      {t:'كل بنك الأسئلة (٨٦ سؤال) من الأول', u:Q.se},
@@ -212,16 +214,16 @@ const PLAN = [
      {t:'راجع تلخيصاتك: الموديلات، المتطلبات، والـ6 دياجرامات', n:'من غير ما تفتح المحاضرات تاني'}
    ]},
 
-  {d:'2027-01-03', day:'الأحد ٣ يناير', type:'exam', hrs:'٣ س',
-   title:'امتحان هندسة البرمجيات · ١٠–١٢', sub:'بعد الضهر راحة. بالليل الجبر يبدأ جد',
+  {d:'2027-01-03', day:'الأحد ٣ يناير', type:'exam', hrs:'٣ ساعات',
+   title:'امتحان هندسة البرمجيات — الساعة ١٠ الصبح', sub:'بعد الضهر راحة. بالليل الجبر يبدأ جد',
    items:[
-     {t:'امتحان SE', n:'١٠:٠٠ لـ ١٢:٠٠'},
+     {t:'امتحان SE', n:'من ١٠ الصبح لـ ١٢'},
      {t:'بالليل: الجبر — محاضرة ٣ · Review Problems & Matrices', u:L('la','03-review-problems-and-matrices.html')},
      {t:'بالليل: الجبر — محاضرة ٤ · The Inverse & Elementary Matrices', u:L('la','04-the-inverse-and-elementary-matrices.html')},
      {t:'بالليل: الجبر — محاضرة ٥ · Review Problems & Determinants', u:L('la','05-review-problems-and-determinants.html')}
    ]},
 
-  {d:'2027-01-04', day:'الاثنين ٤ يناير', type:'cram', hrs:'٦ س',
+  {d:'2027-01-04', day:'الاثنين ٤ يناير', type:'cram', hrs:'٦ ساعات',
    title:'الجبر الخطي · محاضرات ٦–١٠', sub:'أطول يوم في الخطة — امتحان الجبر بكرة الصبح',
    items:[
      {t:'محاضرة ٦ · Determinant Properties, Cofactors & Cramer', u:L('la','06-determinant-properties-cofactors-cramers-rule.html')},
@@ -232,15 +234,15 @@ const PLAN = [
      {t:'٤٠ سؤال من بنك الجبر (١٥٠ سؤال)', u:Q.la, n:'آخر ساعة: راجع تلخيصات ١–٥ وحل الأسئلة اللي غلطت فيها'}
    ]},
 
-  {d:'2027-01-05', day:'الثلاثاء ٥ يناير', type:'exam', hrs:'٢ س',
-   title:'امتحان الجبر الخطي · ١٠–١٢', sub:'بالليل تنظيم وبناء الحاسب يبدأ',
+  {d:'2027-01-05', day:'الثلاثاء ٥ يناير', type:'exam', hrs:'ساعتين',
+   title:'امتحان الجبر الخطي — الساعة ١٠ الصبح', sub:'بالليل تنظيم وبناء الحاسب يبدأ',
    items:[
-     {t:'امتحان الجبر', n:'١٠:٠٠ لـ ١٢:٠٠'},
+     {t:'امتحان الجبر', n:'من ١٠ الصبح لـ ١٢'},
      {t:'بالليل: تنظيم — محاضرة ١ · Course Overview', u:L('arch','01-course-overview.html')},
      {t:'بالليل: تنظيم — محاضرة ٢ · CPU Structure', u:L('arch','02-cpu-structure.html')}
    ]},
 
-  {d:'2027-01-06', day:'الأربعاء ٦ يناير', type:'study', hrs:'٤.٥ س',
+  {d:'2027-01-06', day:'الأربعاء ٦ يناير', type:'study', hrs:'٤.٥ ساعة',
    title:'تنظيم وبناء الحاسب · محاضرات ٣–٥', sub:'+ محاضرة أولى من المتقطعة بالليل',
    items:[
      {t:'محاضرة ٣ · Instruction Cycle', u:L('arch','03-instruction-cycle.html')},
@@ -249,7 +251,7 @@ const PLAN = [
      {t:'بالليل: المتقطعة — محاضرة ١ · Propositional Logic', u:L('dm','01-propositional-logic.html')}
    ]},
 
-  {d:'2027-01-07', day:'الخميس ٧ يناير', type:'study', hrs:'٤.٥ س',
+  {d:'2027-01-07', day:'الخميس ٧ يناير', type:'study', hrs:'٤.٥ ساعة',
    title:'تنظيم وبناء الحاسب · محاضرات ٦–٨', sub:'+ المتقطعة محاضرة ٢',
    items:[
      {t:'محاضرة ٦ · Real Numbers & IEEE 754', u:L('arch','06-real-numbers-and-ieee-754.html')},
@@ -258,7 +260,7 @@ const PLAN = [
      {t:'بالليل: المتقطعة — محاضرة ٢ · Applications & Logical Equivalences', u:L('dm','02-applications-and-logical-equivalences.html')}
    ]},
 
-  {d:'2027-01-08', day:'الجمعة ٨ يناير', type:'study', hrs:'٤.٥ س',
+  {d:'2027-01-08', day:'الجمعة ٨ يناير', type:'study', hrs:'٤.٥ ساعة',
    title:'تنظيم وبناء الحاسب · محاضرات ٩–١٠', sub:'+ سكاشن تنظيم، والمتقطعة محاضرة ٣',
    items:[
      {t:'محاضرة ٩ · Memory Chips & Cache', u:L('arch','09-memory-chips-and-cache.html')},
@@ -267,7 +269,7 @@ const PLAN = [
      {t:'بالليل: المتقطعة — محاضرة ٣ · Predicate Logic', u:L('dm','03-predicate-logic.html')}
    ]},
 
-  {d:'2027-01-09', day:'السبت ٩ يناير', type:'review', hrs:'٤.٥ س',
+  {d:'2027-01-09', day:'السبت ٩ يناير', type:'review', hrs:'٤.٥ ساعة',
    title:'مراجعة تنظيم وبناء الحاسب', sub:'يوم مراجعة كامل + أول محاضرة تراسل بالليل',
    items:[
      {t:'راجع سكاشن تنظيم كلها من الأول', u:Q.arch},
@@ -275,15 +277,15 @@ const PLAN = [
      {t:'بالليل: تراسل بيانات — محاضرة ١ · Introduction', u:L('dc','01-introduction.html')}
    ]},
 
-  {d:'2027-01-10', day:'الأحد ١٠ يناير', type:'exam', hrs:'٢.٥ س',
-   title:'امتحان تنظيم وبناء الحاسب · ١٠–١٢', sub:'بالليل المتقطعة محاضرات ٤ و٥',
+  {d:'2027-01-10', day:'الأحد ١٠ يناير', type:'exam', hrs:'٢.٥ ساعة',
+   title:'امتحان تنظيم وبناء الحاسب — الساعة ١٠ الصبح', sub:'بالليل المتقطعة محاضرات ٤ و٥',
    items:[
-     {t:'امتحان التنظيم', n:'١٠:٠٠ لـ ١٢:٠٠'},
+     {t:'امتحان التنظيم', n:'من ١٠ الصبح لـ ١٢'},
      {t:'بالليل: المتقطعة — محاضرة ٤ · Nested Quantifiers, Inference & Proofs', u:L('dm','04-nested-quantifiers-inference-and-proofs.html')},
      {t:'بالليل: المتقطعة — محاضرة ٥ · Sets, Set Operations & Functions', u:L('dm','05-sets-set-operations-and-functions.html')}
    ]},
 
-  {d:'2027-01-11', day:'الاثنين ١١ يناير', type:'cram', hrs:'٦ س',
+  {d:'2027-01-11', day:'الاثنين ١١ يناير', type:'cram', hrs:'٦ ساعات',
    title:'رياضيات متقطعة · محاضرات ٦–٩ + مراجعة ١–٥', sub:'امتحانها بكرة الصبح',
    items:[
      {t:'محاضرة ٦ · Sequences, Summations & Matrices', u:L('dm','06-sequences-summations-and-matrices.html')},
@@ -293,15 +295,15 @@ const PLAN = [
      {t:'مراجعة سريعة ١–٥ + سكاشن المتقطعة', u:Q.dm, n:'المتقطعة رياضة: الحل أهم من القراءة'}
    ]},
 
-  {d:'2027-01-12', day:'الثلاثاء ١٢ يناير', type:'exam', hrs:'٢ س',
-   title:'امتحان رياضيات متقطعة · ١٠–١٢', sub:'بالليل تراسل بيانات محاضرات ٢ و٣',
+  {d:'2027-01-12', day:'الثلاثاء ١٢ يناير', type:'exam', hrs:'ساعتين',
+   title:'امتحان رياضيات متقطعة — الساعة ١٠ الصبح', sub:'بالليل تراسل بيانات محاضرات ٢ و٣',
    items:[
-     {t:'امتحان المتقطعة', n:'١٠:٠٠ لـ ١٢:٠٠'},
+     {t:'امتحان المتقطعة', n:'من ١٠ الصبح لـ ١٢'},
      {t:'بالليل: تراسل — محاضرة ٢ · Network Models', u:L('dc','02-network-models.html')},
      {t:'بالليل: تراسل — محاضرة ٣ · The Physical Layer', u:L('dc','03-the-physical-layer.html')}
    ]},
 
-  {d:'2027-01-13', day:'الأربعاء ١٣ يناير', type:'cram', hrs:'٦.٥ س',
+  {d:'2027-01-13', day:'الأربعاء ١٣ يناير', type:'cram', hrs:'٦.٥ ساعة',
    title:'تراسل بيانات · محاضرات ٤–٩ + الشيتات', sub:'امتحانها بكرة — أطول يوم تاني',
    items:[
      {t:'محاضرة ٤ · Baseband Transmission Part 1', u:L('dc','04-baseband-transmission-part-1.html')},
@@ -313,15 +315,15 @@ const PLAN = [
      {t:'الشيتات الـ٨ + نموذج فاينل واحد', u:Q.dc, n:'٣٠٤ سؤال في البنك — اعمل نموذج واحد بس كتجربة قبل الامتحان'}
    ]},
 
-  {d:'2027-01-14', day:'الخميس ١٤ يناير', type:'exam', hrs:'٢ س',
-   title:'امتحان تراسل بيانات · ١٠–١٢', sub:'بالليل هياكل البيانات تبدأ',
+  {d:'2027-01-14', day:'الخميس ١٤ يناير', type:'exam', hrs:'ساعتين',
+   title:'امتحان تراسل بيانات — الساعة ١٠ الصبح', sub:'بالليل هياكل البيانات تبدأ',
    items:[
-     {t:'امتحان التراسل', n:'١٠:٠٠ لـ ١٢:٠٠'},
+     {t:'امتحان التراسل', n:'من ١٠ الصبح لـ ١٢'},
      {t:'بالليل: هياكل — محاضرة ١ · Introduction', u:L('dsa','01-introduction.html')},
      {t:'بالليل: هياكل — محاضرة ٢ · Arrays & Linked Lists', u:L('dsa','02-arrays-and-linked-lists.html')}
    ]},
 
-  {d:'2027-01-15', day:'الجمعة ١٥ يناير', type:'study', hrs:'٤.٥ س',
+  {d:'2027-01-15', day:'الجمعة ١٥ يناير', type:'study', hrs:'٤.٥ ساعة',
    title:'هياكل البيانات · محاضرات ٣–٥ و٧', sub:'آخر مادة، ومعاك يومين ونص',
    items:[
      {t:'محاضرة ٣ · Linked Lists', u:L('dsa','03-linked-lists.html')},
@@ -330,7 +332,7 @@ const PLAN = [
      {t:'محاضرة ٧ · Binary Trees', u:L('dsa','07-binary-trees.html'), n:'المحاضرة ٦ فاضية على الموقع — قولّي لو معاك ملفها'}
    ]},
 
-  {d:'2027-01-16', day:'السبت ١٦ يناير', type:'study', hrs:'٥ س',
+  {d:'2027-01-16', day:'السبت ١٦ يناير', type:'study', hrs:'٥ ساعات',
    title:'هياكل البيانات · محاضرات ٨–١٠ + مراجعة', sub:'آخر يوم قبل آخر امتحان',
    items:[
      {t:'محاضرة ٨ · Trees', u:L('dsa','08-trees.html')},
@@ -341,9 +343,9 @@ const PLAN = [
    ]},
 
   {d:'2027-01-17', day:'الأحد ١٧ يناير', type:'exam', hrs:'—',
-   title:'امتحان هياكل البيانات · ١٠–١٢', sub:'آخر ورقة. بعدها ننام أسبوع',
+   title:'امتحان هياكل البيانات — الساعة ١٠ الصبح', sub:'آخر ورقة. بعدها ننام أسبوع',
    items:[
-     {t:'امتحان هياكل البيانات', n:'١٠:٠٠ لـ ١٢:٠٠'}
+     {t:'امتحان هياكل البيانات', n:'من ١٠ الصبح لـ ١٢'}
    ]}
 ];
 
@@ -359,6 +361,8 @@ const ar = n => String(n).replace(/\d/g, d => AR[+d]);
 const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
 
 function itemId(di, ii){ return 'd' + di + 'i' + ii; }
+// wrap Latin runs so mixed Arabic/English lines read in the right order
+const iso = s => String(s).replace(/([A-Za-z][A-Za-z0-9 .,'’&()\/\-–]*)/g, '<bdi>$1</bdi>');
 
 function render(){
   const chips = document.getElementById('chips');
@@ -366,7 +370,7 @@ function render(){
     <div class="chip">
       <div class="d">${e.day}</div>
       <div class="s">${e.s}</div>
-      <div class="t">١٠:٠٠ – ١٢:٠٠</div>
+      <div class="t">الساعة ١٠ الصبح</div>
     </div>`).join('');
 
   const days = document.getElementById('days');
@@ -390,8 +394,8 @@ function render(){
       <div class="dhead">
         <div class="date">${day.day}</div>
         <div class="ttl">
-          <h3>${day.title}</h3>
-          <div class="sub">${day.sub || ''}</div>
+          <h3>${iso(day.title)}</h3>
+          <div class="sub">${iso(day.sub || '')}</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end">
           ${badge}
@@ -410,8 +414,8 @@ function render(){
             <input type="checkbox" data-id="${id}" ${state[id] ? 'checked' : ''}>
             <span class="box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
           </span>
-          <span class="txt">${it.u ? `<a href="${it.u}" target="_blank" rel="noopener">${it.t}</a>` : it.t}
-          ${it.n ? `<span class="note">${it.n}</span>` : ''}</span>
+          <span class="txt">${it.u ? `<a href="${it.u}" target="_blank" rel="noopener">${iso(it.t)}</a>` : iso(it.t)}
+          ${it.n ? `<span class="note">${iso(it.n)}</span>` : ''}</span>
         </label>`;
       ul.appendChild(li);
     });
