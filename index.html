@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#f4efec">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <title>خطة التحريري · يناير ٢٠٢٧ · ALPHA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233f7266'/%3E%3Ctext x='32' y='46' font-size='38' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23f4efec'%3E%CE%B1%3C/text%3E%3C/svg%3E">
 <style>
   :root{
@@ -43,37 +46,76 @@
   h1 .accent{color:var(--teal-deep)}
   .lead{color:var(--ink-2);font-size:15px}
 
-  /* exam schedule card */
-  .excard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin:20px 0 10px;overflow:hidden}
-  .exhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:14px 16px 12px;
-    border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fdfbfa,#fff)}
-  .exhead h2{font-size:15px;font-weight:900;letter-spacing:-.01em}
-  .exhead .meta{font-size:11px;font-weight:800;color:var(--ink-3);letter-spacing:.03em}
-  .exlist{display:flex;flex-direction:column}
-  .exrow{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:11px;
-    padding:11px 14px;border-top:1px solid var(--line);text-decoration:none;position:relative}
-  .exrow:first-child{border-top:none}
-  .exrow .d{text-align:center;line-height:1.05}
-  .exrow .d b{display:block;font-size:21px;font-weight:900;letter-spacing:-.03em}
-  .exrow .d i{display:block;font-style:normal;font-size:10.5px;font-weight:800;color:var(--ink-3);margin-top:3px}
-  .exrow .s{min-width:0}
-  .exrow .s b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
-  .exrow .s span{display:block;font-size:11px;color:var(--ink-3);font-weight:700;margin-top:2px;letter-spacing:.02em}
-  .exrow .c{font-size:11.5px;font-weight:800;color:var(--ink-2);background:#f4f2f1;border-radius:999px;
-    padding:5px 10px;white-space:nowrap}
-  .nx{font-style:normal;font-size:9.5px;font-weight:900;background:var(--teal-deep);color:#fff;
-    border-radius:999px;padding:1.5px 7px;margin-inline-start:6px;vertical-align:2px;letter-spacing:.02em}
-  .exrow.next{background:linear-gradient(270deg,rgba(115,168,154,.16),rgba(115,168,154,.03));
-    box-shadow:inset -3px 0 0 var(--teal-deep)}
-  .exrow.next .c{background:var(--teal-deep);color:#fff}
-  .exrow.past{opacity:.5}
-  .exrow.past .s b{text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:rgba(0,0,0,.3)}
-  @media (max-width:400px){
-    .exrow{grid-template-columns:46px minmax(0,1fr) auto;gap:9px;padding:10px 12px}
-    .exrow .d b{font-size:19px}
-    .exrow .s b{font-size:13.5px}
-    .exrow .c{font-size:10.5px;padding:4px 8px}
+  /* exam schedule card — Study Hub look */
+  .excard{
+    --bg:#080e1c;--ink-h:#f4f7ff;
+    --cyan:#5ee7f7;--violet:#a78bfa;--pink:#fb7185;--lime:#b9f27c;--blue:#7aa7ff;
+    --line-h:#283753;--line2-h:#24324a;--accent:var(--cyan);
+    position:relative;overflow:hidden;border:1px solid #1d2a42;border-radius:24px;color:var(--ink-h);
+    background:radial-gradient(ellipse at 78% 0%,#1a2d4b 0,transparent 46%),var(--bg);
+    font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",Tahoma,Arial,sans-serif;
+    margin:22px 0 12px;box-shadow:0 24px 60px rgba(8,14,28,.18)
   }
+  .excard:before{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);
+    background-size:34px 34px;mask-image:linear-gradient(to bottom,#000,transparent 78%);
+    -webkit-mask-image:linear-gradient(to bottom,#000,transparent 78%)}
+  .excard .amb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+  .excard .amb.a{width:260px;height:260px;background:var(--violet);opacity:.16;right:-90px;top:-120px}
+  .excard .amb.b{width:220px;height:220px;background:var(--cyan);opacity:.12;left:-90px;bottom:-120px}
+  .exhead{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:18px 18px 14px;border-bottom:1px solid var(--line2-h)}
+  .exhead h2{font-size:17px;font-weight:900;letter-spacing:-.02em;color:var(--ink-h)}
+  .exhead .meta{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid #304363;
+    border-radius:999px;color:#c4d1e9;font-size:10.5px;font-weight:800;letter-spacing:.05em;background:#0f1a2d;white-space:nowrap}
+  .exhead .meta:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+  .exlist{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;padding:12px}
+  .exrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:13px;
+    padding:12px 14px;border:1px solid var(--line-h);border-radius:16px;text-decoration:none;color:inherit;
+    background:linear-gradient(150deg,#131f35,#0e1729);
+    transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease}
+  .exrow:hover{transform:translateY(-2px);border-color:var(--accent);
+    background:linear-gradient(150deg,#16243d,#101a2d);box-shadow:0 18px 40px #0006}
+  .exrow:active{transform:translateY(0) scale(.997)}
+  .exrow:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .exrow .d{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;align-content:center;
+    background:#152139;border:1px solid #23344f;color:#cfe0f7;transition:.18s;line-height:1}
+  .exrow .d b{font-size:17px;font-weight:900;letter-spacing:-.03em}
+  .exrow .d i{font-style:normal;font-size:9px;font-weight:800;color:#8fa0bd;margin-top:4px}
+  .exrow:hover .d{background:var(--accent);border-color:transparent;color:#061322}
+  .exrow:hover .d i{color:#061322;opacity:.72}
+  .exrow .s{min-width:0}
+  .exrow .s b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35;color:var(--ink-h)}
+  .exrow .s .meta{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:11px;color:#8fa0bd;
+    font-weight:700;flex-wrap:wrap}
+  .code{font-size:10px;letter-spacing:.16em;font-weight:900;color:var(--accent);border:1px solid #2b3f5f;
+    border-radius:8px;padding:3px 7px;background:#0e1829;direction:ltr;unicode-bidi:isolate}
+  .exrow .c{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;
+    border:1px solid #304363;background:#0f1a2d;color:#c4d1e9;font-size:10.5px;font-weight:800;
+    letter-spacing:.03em;white-space:nowrap}
+  .exrow .c .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+  .nx{font-style:normal;font-size:9px;font-weight:900;letter-spacing:.12em;color:#061322;background:var(--accent);
+    border-radius:999px;padding:2px 7px;margin-inline-start:7px;vertical-align:2px}
+  .exrow.next{border-color:var(--accent);background:linear-gradient(150deg,#16243d,#0f1b30);
+    box-shadow:0 0 0 1px #5ee7f733,0 18px 44px #5ee7f71a}
+  .exrow.next .c{border-color:transparent;background:var(--accent);color:#061322}
+  .exrow.next .c .dot{background:#061322;box-shadow:none;animation:pulseDot 2.4s infinite}
+  .exrow.past{opacity:.45}
+  .exrow.past .s b{text-decoration:line-through;text-decoration-color:#ffffff55}
+  .exrow.past .c .dot{background:#5f7090;box-shadow:none}
+  @keyframes pulseDot{0%{box-shadow:0 0 0 0 #06132266}70%{box-shadow:0 0 0 9px #06132200}100%{box-shadow:0 0 0 0 #06132200}}
+  @media (max-width:430px){
+    .exlist{gap:7px;padding:10px}
+    .exhead{padding:15px 13px 12px}
+    .exhead h2{font-size:15.5px}
+    .exrow{grid-template-columns:auto minmax(0,1fr) auto;gap:9px;padding:10px 11px}
+    .exrow .d{width:40px;height:40px;border-radius:11px}
+    .exrow .d b{font-size:15px}
+    .exrow .s b{font-size:13px}
+    .exrow .s .meta{font-size:10px;gap:6px}
+    .exrow .c{font-size:9.5px;padding:5px 8px;gap:5px}
+  }
+  @media (prefers-reduced-motion:reduce){.excard *{transition:none!important;animation:none!important}}
 
   .rules{background:var(--sand);border-radius:var(--radius);padding:16px 18px;margin:18px 0}
   .rules h2{font-size:14px;font-weight:900;margin-bottom:8px}
@@ -149,6 +191,7 @@
     <p class="lead">كل يوم فيه اللي تتذاكره بالظبط، وكل محاضرة بتيجي جاهزة على اللينك بتاعها في Study Hub. علّم على اللي خلصته، والتقدم محفوظ على الجهاز.</p>
 
     <section class="excard">
+      <span class="amb a" aria-hidden="true"></span><span class="amb b" aria-hidden="true"></span>
       <div class="exhead">
         <h2>جدول الامتحانات</h2>
         <span class="meta">الرسمي · ١٠ الصبح</span>
@@ -195,12 +238,12 @@ const Q = {
 };
 
 const EXAMS = [
-  {d:'2027-01-03', wd:'الأحد', n:'٣', m:'يناير', code:'CS205', s:'هندسة البرمجيات'},
-  {d:'2027-01-05', wd:'الثلاثاء', n:'٥', m:'يناير', code:'BS206', s:'الجبر الخطي'},
-  {d:'2027-01-10', wd:'الأحد', n:'١٠', m:'يناير', code:'CS204', s:'تنظيم وبناء الحاسب'},
-  {d:'2027-01-12', wd:'الثلاثاء', n:'١٢', m:'يناير', code:'BS207', s:'رياضيات متقطعة'},
-  {d:'2027-01-14', wd:'الخميس', n:'١٤', m:'يناير', code:'BS208', s:'تراسل بيانات'},
-  {d:'2027-01-17', wd:'الأحد', n:'١٧', m:'يناير', code:'CS203', s:'هياكل البيانات'}
+  {d:'2027-01-03', wd:'الأحد', n:'٣', m:'يناير', code:'CS205', s:'هندسة البرمجيات', c:'var(--violet)'},
+  {d:'2027-01-05', wd:'الثلاثاء', n:'٥', m:'يناير', code:'BS206', s:'الجبر الخطي', c:'var(--blue)'},
+  {d:'2027-01-10', wd:'الأحد', n:'١٠', m:'يناير', code:'CS204', s:'تنظيم وبناء الحاسب', c:'var(--pink)'},
+  {d:'2027-01-12', wd:'الثلاثاء', n:'١٢', m:'يناير', code:'BS207', s:'رياضيات متقطعة', c:'var(--blue)'},
+  {d:'2027-01-14', wd:'الخميس', n:'١٤', m:'يناير', code:'BS208', s:'تراسل بيانات', c:'var(--cyan)'},
+  {d:'2027-01-17', wd:'الأحد', n:'١٧', m:'يناير', code:'CS203', s:'هياكل البيانات', c:'var(--lime)'}
 ];
 
 const PLAN = [
@@ -408,11 +451,11 @@ function render(){
     if (isNext) nextMarked = true;
     const cls = 'exrow' + (isNext ? ' next' : '') + (diff < 0 ? ' past' : '');
     const cd = diff === 0 ? 'النهاردة' : diff === 1 ? 'بكرة' : diff > 1 ? 'فاضل ' + ar(diff) + ' يوم' : 'خلص';
-    return `<a class="${cls}" href="#day-${e.d}">
+    return `<a class="${cls}" href="#day-${e.d}" style="--accent:${e.c}">
       <span class="d"><b>${e.n}</b><i>${e.m}</i></span>
       <span class="s"><b>${e.s}${isNext ? '<em class="nx">الجاي</em>' : ''}</b>
-        <span>${e.code} · ${e.wd} · ١٠ الصبح</span></span>
-      <span class="c">${cd}</span>
+        <span class="meta"><span class="code">${e.code}</span><span>${e.wd} · ١٠ الصبح</span></span></span>
+      <span class="c"><i class="dot"></i>${cd}</span>
     </a>`;
   }).join('');
 
