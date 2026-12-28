@@ -43,11 +43,37 @@
   h1 .accent{color:var(--teal-deep)}
   .lead{color:var(--ink-2);font-size:15px}
 
-  .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0 6px}
-  .chip{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px}
-  .chip .d{font-size:11px;font-weight:800;color:var(--red);letter-spacing:.04em}
-  .chip .s{font-size:13.5px;font-weight:800;margin-top:2px}
-  .chip .t{font-size:11.5px;color:var(--ink-3)}
+  /* exam schedule card */
+  .excard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin:20px 0 10px;overflow:hidden}
+  .exhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:14px 16px 12px;
+    border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fdfbfa,#fff)}
+  .exhead h2{font-size:15px;font-weight:900;letter-spacing:-.01em}
+  .exhead .meta{font-size:11px;font-weight:800;color:var(--ink-3);letter-spacing:.03em}
+  .exlist{display:flex;flex-direction:column}
+  .exrow{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:11px;
+    padding:11px 14px;border-top:1px solid var(--line);text-decoration:none;position:relative}
+  .exrow:first-child{border-top:none}
+  .exrow .d{text-align:center;line-height:1.05}
+  .exrow .d b{display:block;font-size:21px;font-weight:900;letter-spacing:-.03em}
+  .exrow .d i{display:block;font-style:normal;font-size:10.5px;font-weight:800;color:var(--ink-3);margin-top:3px}
+  .exrow .s{min-width:0}
+  .exrow .s b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+  .exrow .s span{display:block;font-size:11px;color:var(--ink-3);font-weight:700;margin-top:2px;letter-spacing:.02em}
+  .exrow .c{font-size:11.5px;font-weight:800;color:var(--ink-2);background:#f4f2f1;border-radius:999px;
+    padding:5px 10px;white-space:nowrap}
+  .nx{font-style:normal;font-size:9.5px;font-weight:900;background:var(--teal-deep);color:#fff;
+    border-radius:999px;padding:1.5px 7px;margin-inline-start:6px;vertical-align:2px;letter-spacing:.02em}
+  .exrow.next{background:linear-gradient(270deg,rgba(115,168,154,.16),rgba(115,168,154,.03));
+    box-shadow:inset -3px 0 0 var(--teal-deep)}
+  .exrow.next .c{background:var(--teal-deep);color:#fff}
+  .exrow.past{opacity:.5}
+  .exrow.past .s b{text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:rgba(0,0,0,.3)}
+  @media (max-width:400px){
+    .exrow{grid-template-columns:46px minmax(0,1fr) auto;gap:9px;padding:10px 12px}
+    .exrow .d b{font-size:19px}
+    .exrow .s b{font-size:13.5px}
+    .exrow .c{font-size:10.5px;padding:4px 8px}
+  }
 
   .rules{background:var(--sand);border-radius:var(--radius);padding:16px 18px;margin:18px 0}
   .rules h2{font-size:14px;font-weight:900;margin-bottom:8px}
@@ -93,7 +119,7 @@
   .jump a{flex:0 0 auto;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;
     padding:7px 12px;font-size:12px;font-weight:800;color:var(--ink-2)}
   .jump a.on{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff}
-  @media (max-width:380px){ h1{font-size:25px} .chips{grid-template-columns:1fr} }
+  @media (max-width:380px){ h1{font-size:25px} }
 </style>
 </head>
 <body>
@@ -122,7 +148,13 @@
     <h1>من النهاردة لـ <span class="accent">١٧ يناير</span><br>٦ مواد · ٥٧ محاضرة · ٢٠ يوم</h1>
     <p class="lead">كل يوم فيه اللي تتذاكره بالظبط، وكل محاضرة بتيجي جاهزة على اللينك بتاعها في Study Hub. علّم على اللي خلصته، والتقدم محفوظ على الجهاز.</p>
 
-    <div class="chips" id="chips"></div>
+    <section class="excard">
+      <div class="exhead">
+        <h2>جدول الامتحانات</h2>
+        <span class="meta">الرسمي · ١٠ الصبح</span>
+      </div>
+      <div class="exlist" id="examlist"></div>
+    </section>
   </header>
 
   <section class="rules">
@@ -142,8 +174,8 @@
 
   <footer>
     <p>المحاضرات وبنوك الأسئلة كلها من <a href="https://hossam091.github.io/study-hub/">Study Hub</a>.</p>
-    <p>مواعيد الامتحانات جاية من جدول الامتحانات اللي عندك في نوتيون (١٦ ديسمبر)، وكلهم الساعة ١٠ الصبح لـ ١٢.</p>
-    <p>الجدول ده مش موجود على الـ<bdi>LMS</bdi> (تقويم يناير فاضي)، فلو الكلية نزّلت جدول تاني راجع المواعيد قبله.</p>
+    <p>مواعيد الامتحانات من الجدول الرسمي اللي بعتّه، ومطابقة لجدول نوتيون — كلهم ١٠ الصبح لـ ١٢.</p>
+    <p>الـ<bdi>LMS</bdi> نفسه مش ناشر جدول يناير (التقويم فاضي)، فلو الكلية نزّلت تعديل راجع المواعيد.</p>
     <p>بنك الأسئلة موجود في <bdi>SE</bdi> (<bdi>٨٦</bdi> سؤال) و<bdi>LA</bdi> (<bdi>١٥٠</bdi>) و<bdi>DC</bdi> (<bdi>٣٠٤</bdi>).</p>
     <p><bdi>Arch</bdi> و<bdi>DM</bdi> و<bdi>DSA</bdi> عندهم سكاشن بس، لسه من غير بنك أسئلة.</p>
   </footer>
@@ -163,12 +195,12 @@ const Q = {
 };
 
 const EXAMS = [
-  {d:'2027-01-03', day:'الأحد ٣ يناير', s:'هندسة البرمجيات'},
-  {d:'2027-01-05', day:'الثلاثاء ٥ يناير', s:'الجبر الخطي'},
-  {d:'2027-01-10', day:'الأحد ١٠ يناير', s:'تنظيم وبناء الحاسب'},
-  {d:'2027-01-12', day:'الثلاثاء ١٢ يناير', s:'رياضيات متقطعة'},
-  {d:'2027-01-14', day:'الخميس ١٤ يناير', s:'تراسل بيانات'},
-  {d:'2027-01-17', day:'الأحد ١٧ يناير', s:'هياكل البيانات'}
+  {d:'2027-01-03', wd:'الأحد', n:'٣', m:'يناير', code:'CS205', s:'هندسة البرمجيات'},
+  {d:'2027-01-05', wd:'الثلاثاء', n:'٥', m:'يناير', code:'BS206', s:'الجبر الخطي'},
+  {d:'2027-01-10', wd:'الأحد', n:'١٠', m:'يناير', code:'CS204', s:'تنظيم وبناء الحاسب'},
+  {d:'2027-01-12', wd:'الثلاثاء', n:'١٢', m:'يناير', code:'BS207', s:'رياضيات متقطعة'},
+  {d:'2027-01-14', wd:'الخميس', n:'١٤', m:'يناير', code:'BS208', s:'تراسل بيانات'},
+  {d:'2027-01-17', wd:'الأحد', n:'١٧', m:'يناير', code:'CS203', s:'هياكل البيانات'}
 ];
 
 const PLAN = [
@@ -367,13 +399,22 @@ function itemId(di, ii){ return 'd' + di + 'i' + ii; }
 const iso = s => String(s).replace(/([A-Za-z][A-Za-z0-9 .,'’&()\/\-–]*)/g, '<bdi>$1</bdi>');
 
 function render(){
-  const chips = document.getElementById('chips');
-  chips.innerHTML = EXAMS.map(e => `
-    <div class="chip">
-      <div class="d">${e.day}</div>
-      <div class="s">${e.s}</div>
-      <div class="t">الساعة ١٠ الصبح</div>
-    </div>`).join('');
+  const list = document.getElementById('examlist');
+  const nowISO = todayISO();
+  let nextMarked = false;
+  list.innerHTML = EXAMS.map(e => {
+    const diff = Math.round((new Date(e.d + 'T00:00:00') - new Date(nowISO + 'T00:00:00')) / 86400000);
+    const isNext = !nextMarked && diff >= 0;
+    if (isNext) nextMarked = true;
+    const cls = 'exrow' + (isNext ? ' next' : '') + (diff < 0 ? ' past' : '');
+    const cd = diff === 0 ? 'النهاردة' : diff === 1 ? 'بكرة' : diff > 1 ? 'فاضل ' + ar(diff) + ' يوم' : 'خلص';
+    return `<a class="${cls}" href="#day-${e.d}">
+      <span class="d"><b>${e.n}</b><i>${e.m}</i></span>
+      <span class="s"><b>${e.s}${isNext ? '<em class="nx">الجاي</em>' : ''}</b>
+        <span>${e.code} · ${e.wd} · ١٠ الصبح</span></span>
+      <span class="c">${cd}</span>
+    </a>`;
+  }).join('');
 
   const days = document.getElementById('days');
   const jump = document.getElementById('jump');
