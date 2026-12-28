@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4efec">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>خطة التحريري · يناير ٢٠٢٧ · ALPHA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233f7266'/%3E%3Ctext x='32' y='46' font-size='38' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23f4efec'%3E%CE%B1%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ground:#f4efec; --page:#fff; --ink:#251f21; --ink-2:#585254; --ink-3:#8d8789;
+    --line:#eae6e4; --teal:#73a89a; --teal-deep:#3f7266; --sand:#f0e8e3;
+    --red:#d8454f; --amber:#c07f24; --radius:22px;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", "Noto Kufi Arabic", "Noto Naskh Arabic", "Geeza Pro", Tahoma, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;color-scheme:light}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.65}
+  h1,h2,h3,p,ul,li{margin:0;padding:0}
+  a{color:inherit}
+  button{font-family:inherit}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px}
+
+  /* sticky progress */
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(244,239,236,.94);
+    -webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);
+    border-bottom:1px solid rgba(37,31,33,.08)}
+  .topbar .wrap{display:flex;align-items:center;gap:12px;padding:10px 16px}
+  .ring{position:relative;width:44px;height:44px;flex:0 0 auto}
+  .ring svg{transform:rotate(-90deg)}
+  .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:800;letter-spacing:-.02em}
+  .tinfo{flex:1;min-width:0}
+  .tinfo .l1{font-size:13px;font-weight:800;letter-spacing:-.01em}
+  .tinfo .l2{font-size:12px;color:var(--ink-2)}
+  .reset{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+    padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
+  .reset:active{transform:scale(.97)}
+
+  header.hero{padding:26px 0 8px}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-deep)}
+  h1{font-size:29px;line-height:1.25;letter-spacing:-.02em;margin:8px 0 10px;font-weight:900}
+  h1 .accent{color:var(--teal-deep)}
+  .lead{color:var(--ink-2);font-size:15px}
+
+  .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0 6px}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+  .chip .d{font-size:11px;font-weight:800;color:var(--red);letter-spacing:.04em}
+  .chip .s{font-size:13.5px;font-weight:800;margin-top:2px}
+  .chip .t{font-size:11.5px;color:var(--ink-3)}
+
+  .rules{background:var(--sand);border-radius:var(--radius);padding:16px 18px;margin:18px 0}
+  .rules h2{font-size:14px;font-weight:900;margin-bottom:8px}
+  .rules li{list-style:none;font-size:13.5px;color:var(--ink-2);padding:3px 0 3px 0}
+  .rules li b{color:var(--ink)}
+
+  .day{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 10px;margin:12px 0;
+    scroll-margin-top:78px}
+  .day.today{border-color:var(--teal);box-shadow:0 0 0 3px rgba(115,168,154,.18)}
+  .day.done{opacity:.62}
+  .dhead{display:flex;align-items:flex-start;gap:10px}
+  .dhead .date{font-size:12px;font-weight:800;color:var(--ink-3);letter-spacing:.02em;white-space:nowrap;padding-top:3px}
+  .dhead .ttl{flex:1;min-width:0}
+  .dhead h3{font-size:16.5px;font-weight:900;letter-spacing:-.01em;line-height:1.35}
+  .dhead .sub{font-size:12.5px;color:var(--ink-2);margin-top:2px}
+  .badge{font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .b-exam{background:#fdecee;color:#a52a34}
+  .b-cram{background:#fdf1e0;color:var(--amber)}
+  .b-rev{background:#eaf2ef;color:var(--teal-deep)}
+  .b-hrs{background:#f5f3f2;color:var(--ink-2)}
+
+  ul.items{margin:10px 0 4px;border-top:1px solid var(--line)}
+  ul.items li{list-style:none;border-bottom:1px solid var(--line)}
+  .it{display:flex;align-items:flex-start;gap:10px;padding:9px 0}
+  .it:last-child{border-bottom:none}
+  .cb{position:relative;flex:0 0 auto;margin-top:2px}
+  .cb input{position:absolute;opacity:0;width:22px;height:22px;margin:0;cursor:pointer}
+  .cb .box{width:22px;height:22px;border-radius:7px;border:1.6px solid #cfc9c7;background:#fff;display:grid;place-items:center}
+  .cb .box svg{opacity:0;transform:scale(.7);transition:.15s}
+  .cb input:checked + .box{background:var(--teal-deep);border-color:var(--teal-deep)}
+  .cb input:checked + .box svg{opacity:1;transform:scale(1)}
+  .it .txt{flex:1;min-width:0;font-size:14.5px}
+  .it .txt a{text-decoration:none;border-bottom:1px solid rgba(63,114,102,.28)}
+  .it .txt a:active{color:var(--teal-deep)}
+  .it .note{display:block;font-size:12px;color:var(--ink-3);margin-top:1px}
+  .it.checked .txt{color:var(--ink-3);text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25)}
+
+  footer{padding:22px 0 40px;color:var(--ink-3);font-size:12.5px}
+  footer p{margin:6px 0}
+  .jump{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;-webkit-overflow-scrolling:touch}
+  .jump a{flex:0 0 auto;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:7px 12px;font-size:12px;font-weight:800;color:var(--ink-2)}
+  .jump a.on{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff}
+  @media (max-width:380px){ h1{font-size:25px} .chips{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="ring">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="18" fill="none" stroke="#e6e0dd" stroke-width="5"></circle>
+        <circle id="prog" cx="22" cy="22" r="18" fill="none" stroke="#3f7266" stroke-width="5"
+                stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1"></circle>
+      </svg>
+      <b id="pct">٠٪</b>
+    </div>
+    <div class="tinfo">
+      <div class="l1" id="l1">خطة التحريري · يناير</div>
+      <div class="l2" id="l2">—</div>
+    </div>
+    <button class="reset" id="reset" type="button">ابدأ من الأول</button>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">ALPHA · FCI LUXOR · LEVEL 2</div>
+    <h1>من النهاردة لـ <span class="accent">١٧ يناير</span><br>٦ مواد · ٥٧ محاضرة · ٢٠ يوم</h1>
+    <p class="lead">كل يوم فيه اللي تتذاكره بالظبط، وكل محاضرة بتيجي جاهزة على اللينك بتاعها في Study Hub. علّم على اللي خلصته، والتقدم محفوظ على الجهاز.</p>
+
+    <div class="chips" id="chips"></div>
+  </header>
+
+  <section class="rules">
+    <h2>القواعد اللي الخطة ماشية عليها</h2>
+    <ul>
+      <li><b>المحاضرة = ساعة.</b> ساعة محاضرة + ربع ساعة تلخيص بخط إيدك، وده اللي هتراجع منه.</li>
+      <li><b>امتحان أول ما تصحى من النوم؟</b> كل الامتحانات ١٠ الصبح لـ ١٢، فبعد الضهر بيتحسب يوم مذاكرة عادي.</li>
+      <li><b>ليل الامتحان = بداية المادة اللي بعدها،</b> مش راحة كاملة. دي الحاجة الوحيدة اللي بتخلي ٦ مواد تدخل في ٢٠ يوم.</li>
+      <li><b>مراجعة كاملة قبل SE وArch.</b> الباقي مفيش يوم كامل فاضي، فالمراجعة آخر ساعة من يوم المذاكرة الأخير.</li>
+      <li><b>اليوم اللي تفوّته مش بيتعوّض.</b> ابدأ من اللي بعده، والمراجعة هي اللي تلم الفايت.</li>
+    </ul>
+  </section>
+
+  <nav class="jump" id="jump" aria-label="روح ليوم"></nav>
+
+  <div id="days"></div>
+
+  <footer>
+    <p>المحاضرات والبنوك من <a href="https://hossam091.github.io/study-hub/">Study Hub</a>. مواعيد الامتحانات من جدول الامتحانات اللي عندك في نوتيون (١٦ ديسمبر) — كلهم ١٠:٠٠ لـ ١٢:٠٠.</p>
+    <p>ملاحظة: الجدول ده مش موجود على الـLMS (تقويم يناير فاضي)، فلو الكلية نزّلت جدول تاني راجع المواعيد قبله.</p>
+    <p>بنك أسئلة موجود لـ SE (٨٦) و LA (١٥٠) و DC (٣٠٤). Arch و DM و DSA عندهم سكاشن بس لسه من غير أسئلة.</p>
+  </footer>
+</main>
+
+<script>
+const HUB = 'https://hossam091.github.io/study-hub/';
+const L = (course, file) => HUB + course + '/' + file;
+const Q = {
+  se: HUB + 'se-practice/questions.html',
+  seSections: HUB + 'se-practice/sections.html',
+  la: HUB + 'la-practice/questions.html',
+  dc: HUB + 'dc/sheets.html',
+  arch: HUB + 'arch-practice/sections.html',
+  dm: HUB + 'dm-practice/sections.html',
+  dsa: HUB + 'dsa-practice/sections.html'
+};
+
+const EXAMS = [
+  {d:'2027-01-03', day:'الأحد ٣ يناير', s:'هندسة البرمجيات'},
+  {d:'2027-01-05', day:'الثلاثاء ٥ يناير', s:'الجبر الخطي'},
+  {d:'2027-01-10', day:'الأحد ١٠ يناير', s:'تنظيم وبناء الحاسب'},
+  {d:'2027-01-12', day:'الثلاثاء ١٢ يناير', s:'رياضيات متقطعة'},
+  {d:'2027-01-14', day:'الخميس ١٤ يناير', s:'تراسل بيانات'},
+  {d:'2027-01-17', day:'الأحد ١٧ يناير', s:'هياكل البيانات'}
+];
+
+const PLAN = [
+  {d:'2026-12-29', day:'الثلاثاء ٢٩ ديسمبر', type:'study', hrs:'٣.٥ س',
+   title:'هندسة البرمجيات · محاضرات ١–٣', sub:'أول مادة امتحانها، فبتبدأ من النهاردة',
+   items:[
+     {t:'محاضرة ١ · Introduction to Software Engineering', u:L('se','01-introduction-to-software-engineering.html')},
+     {t:'محاضرة ٢ · What is Software Engineering', u:L('se','02-what-is-software-engineering.html')},
+     {t:'محاضرة ٣ · Component-based, Iterative & Prototype models', u:L('se','03-component-based-iterative-and-prototype-models.html')},
+     {t:'٢٠ سؤال من بنك SE', u:Q.se, n:'الأسئلة اللي على المحاضرات ١–٣'}
+   ]},
+
+  {d:'2026-12-30', day:'الأربعاء ٣٠ ديسمبر', type:'study', hrs:'٣.٥ س',
+   title:'هندسة البرمجيات · محاضرات ٤–٦', sub:'هنا بيبدأ UML والـuse case',
+   items:[
+     {t:'محاضرة ٤ · Incremental, Spiral, Agile & DevOps', u:L('se','04-incremental-spiral-agile-and-devops.html')},
+     {t:'محاضرة ٥ · Requirements Analysis', u:L('se','05-requirements-analysis.html')},
+     {t:'محاضرة ٦ · UML Diagrams & Use Case Modelling', u:L('se','06-uml-diagrams-and-use-case-modelling.html')},
+     {t:'٢٠ سؤال من بنك SE', u:Q.se, n:'ركّز على المتطلبات والـuse case'}
+   ]},
+
+  {d:'2026-12-31', day:'الخميس ٣١ ديسمبر', type:'study', hrs:'٣.٥ س',
+   title:'هندسة البرمجيات · محاضرات ٧–٨', sub:'+ محاضرة واحدة من الجبر بالليل',
+   items:[
+     {t:'محاضرة ٧ · Use Case Description & Software Design', u:L('se','07-use-case-description-and-software-design.html')},
+     {t:'محاضرة ٨ · Sequence Diagrams', u:L('se','08-sequence-diagrams.html')},
+     {t:'٢٠ سؤال من بنك SE', u:Q.se},
+     {t:'بالليل: الجبر الخطي — محاضرة ١ · Systems of Linear Equations', u:L('la','01-systems-of-linear-equations.html'), n:'ساعة واحدة بس، عشان الجبر ملوش غير يوم ونص'}
+   ]},
+
+  {d:'2027-01-01', day:'الجمعة ١ يناير', type:'study', hrs:'٣.٥ س',
+   title:'هندسة البرمجيات · محاضرات ٩–١٠', sub:'+ محاضرة تانية من الجبر',
+   items:[
+     {t:'محاضرة ٩ · Activity Diagrams', u:L('se','09-activity-diagrams.html')},
+     {t:'محاضرة ١٠ · Class Diagrams', u:L('se','10-class-diagrams.html')},
+     {t:'٢٦ سؤال — تخلّص بنك SE كله', u:Q.se},
+     {t:'بالليل: الجبر الخطي — محاضرة ٢ · Echelon Forms & Solutions', u:L('la','02-echelon-forms-and-solutions.html')}
+   ]},
+
+  {d:'2027-01-02', day:'السبت ٢ يناير', type:'review', hrs:'٤ س',
+   title:'مراجعة هندسة البرمجيات', sub:'يوم مراجعة كامل، مفيش محاضرة جديدة',
+   items:[
+     {t:'كل بنك الأسئلة (٨٦ سؤال) من الأول', u:Q.se},
+     {t:'سكاشن اللاب — الـ12 ملف', u:Q.seSections, n:'الـlabs هي اللي بييجي منها أسئلة الشفوي والتحريري'},
+     {t:'راجع تلخيصاتك: الموديلات، المتطلبات، والـ6 دياجرامات', n:'من غير ما تفتح المحاضرات تاني'}
+   ]},
+
+  {d:'2027-01-03', day:'الأحد ٣ يناير', type:'exam', hrs:'٣ س',
+   title:'امتحان هندسة البرمجيات · ١٠–١٢', sub:'بعد الضهر راحة. بالليل الجبر يبدأ جد',
+   items:[
+     {t:'امتحان SE', n:'١٠:٠٠ لـ ١٢:٠٠'},
+     {t:'بالليل: الجبر — محاضرة ٣ · Review Problems & Matrices', u:L('la','03-review-problems-and-matrices.html')},
+     {t:'بالليل: الجبر — محاضرة ٤ · The Inverse & Elementary Matrices', u:L('la','04-the-inverse-and-elementary-matrices.html')},
+     {t:'بالليل: الجبر — محاضرة ٥ · Review Problems & Determinants', u:L('la','05-review-problems-and-determinants.html')}
+   ]},
+
+  {d:'2027-01-04', day:'الاثنين ٤ يناير', type:'cram', hrs:'٦ س',
+   title:'الجبر الخطي · محاضرات ٦–١٠', sub:'أطول يوم في الخطة — امتحان الجبر بكرة الصبح',
+   items:[
+     {t:'محاضرة ٦ · Determinant Properties, Cofactors & Cramer', u:L('la','06-determinant-properties-cofactors-cramers-rule.html')},
+     {t:'محاضرة ٧ · Vectors & Vector Spaces', u:L('la','07-vectors-and-vector-spaces.html')},
+     {t:'محاضرة ٨ · Linear Independence, Basis & Dimension', u:L('la','08-linear-independence-basis-and-dimension.html')},
+     {t:'محاضرة ٩ · Transition Matrices, Change of Basis & Rank', u:L('la','09-transition-matrices-change-of-basis-and-rank.html')},
+     {t:'محاضرة ١٠ · Review Problems (Chapter 4–7)', u:L('la','10-review-problems-chapter-4-7-worked.html')},
+     {t:'٤٠ سؤال من بنك الجبر (١٥٠ سؤال)', u:Q.la, n:'آخر ساعة: راجع تلخيصات ١–٥ وحل الأسئلة اللي غلطت فيها'}
+   ]},
+
+  {d:'2027-01-05', day:'الثلاثاء ٥ يناير', type:'exam', hrs:'٢ س',
+   title:'امتحان الجبر الخطي · ١٠–١٢', sub:'بالليل تنظيم وبناء الحاسب يبدأ',
+   items:[
+     {t:'امتحان الجبر', n:'١٠:٠٠ لـ ١٢:٠٠'},
+     {t:'بالليل: تنظيم — محاضرة ١ · Course Overview', u:L('arch','01-course-overview.html')},
+     {t:'بالليل: تنظيم — محاضرة ٢ · CPU Structure', u:L('arch','02-cpu-structure.html')}
+   ]},
+
+  {d:'2027-01-06', day:'الأربعاء ٦ يناير', type:'study', hrs:'٤.٥ س',
+   title:'تنظيم وبناء الحاسب · محاضرات ٣–٥', sub:'+ محاضرة أولى من المتقطعة بالليل',
+   items:[
+     {t:'محاضرة ٣ · Instruction Cycle', u:L('arch','03-instruction-cycle.html')},
+     {t:'محاضرة ٤ · Bus & Memory Transfers', u:L('arch','04-bus-and-memory-transfers.html')},
+     {t:'محاضرة ٥ · Computer Arithmetic', u:L('arch','05-computer-arithmetic.html')},
+     {t:'بالليل: المتقطعة — محاضرة ١ · Propositional Logic', u:L('dm','01-propositional-logic.html')}
+   ]},
+
+  {d:'2027-01-07', day:'الخميس ٧ يناير', type:'study', hrs:'٤.٥ س',
+   title:'تنظيم وبناء الحاسب · محاضرات ٦–٨', sub:'+ المتقطعة محاضرة ٢',
+   items:[
+     {t:'محاضرة ٦ · Real Numbers & IEEE 754', u:L('arch','06-real-numbers-and-ieee-754.html')},
+     {t:'محاضرة ٧ · Addressing Modes & Instruction Formats', u:L('arch','07-addressing-modes-and-instruction-formats.html')},
+     {t:'محاضرة ٨ · RISC, CISC & Memory', u:L('arch','08-risc-cisc-and-memory.html')},
+     {t:'بالليل: المتقطعة — محاضرة ٢ · Applications & Logical Equivalences', u:L('dm','02-applications-and-logical-equivalences.html')}
+   ]},
+
+  {d:'2027-01-08', day:'الجمعة ٨ يناير', type:'study', hrs:'٤.٥ س',
+   title:'تنظيم وبناء الحاسب · محاضرات ٩–١٠', sub:'+ سكاشن تنظيم، والمتقطعة محاضرة ٣',
+   items:[
+     {t:'محاضرة ٩ · Memory Chips & Cache', u:L('arch','09-memory-chips-and-cache.html')},
+     {t:'محاضرة ١٠ · Cache Performance & Mapping', u:L('arch','10-cache-performance-and-mapping.html')},
+     {t:'سكاشن تنظيم — كل الشيتات المتاحة', u:Q.arch, n:'مفيش بنك أسئلة للتنظيم لسه، فالشيتات هي التدريب'},
+     {t:'بالليل: المتقطعة — محاضرة ٣ · Predicate Logic', u:L('dm','03-predicate-logic.html')}
+   ]},
+
+  {d:'2027-01-09', day:'السبت ٩ يناير', type:'review', hrs:'٤.٥ س',
+   title:'مراجعة تنظيم وبناء الحاسب', sub:'يوم مراجعة كامل + أول محاضرة تراسل بالليل',
+   items:[
+     {t:'راجع سكاشن تنظيم كلها من الأول', u:Q.arch},
+     {t:'ركّز على اللي بيتسأل: الـinstruction cycle، IEEE 754، الـaddressing modes، والـcache mapping', n:'دي أثقل ٤ حاجات في المادة'},
+     {t:'بالليل: تراسل بيانات — محاضرة ١ · Introduction', u:L('dc','01-introduction.html')}
+   ]},
+
+  {d:'2027-01-10', day:'الأحد ١٠ يناير', type:'exam', hrs:'٢.٥ س',
+   title:'امتحان تنظيم وبناء الحاسب · ١٠–١٢', sub:'بالليل المتقطعة محاضرات ٤ و٥',
+   items:[
+     {t:'امتحان التنظيم', n:'١٠:٠٠ لـ ١٢:٠٠'},
+     {t:'بالليل: المتقطعة — محاضرة ٤ · Nested Quantifiers, Inference & Proofs', u:L('dm','04-nested-quantifiers-inference-and-proofs.html')},
+     {t:'بالليل: المتقطعة — محاضرة ٥ · Sets, Set Operations & Functions', u:L('dm','05-sets-set-operations-and-functions.html')}
+   ]},
+
+  {d:'2027-01-11', day:'الاثنين ١١ يناير', type:'cram', hrs:'٦ س',
+   title:'رياضيات متقطعة · محاضرات ٦–٩ + مراجعة ١–٥', sub:'امتحانها بكرة الصبح',
+   items:[
+     {t:'محاضرة ٦ · Sequences, Summations & Matrices', u:L('dm','06-sequences-summations-and-matrices.html')},
+     {t:'محاضرة ٧ · Algorithms', u:L('dm','07-algorithms.html')},
+     {t:'محاضرة ٨ · Number Theory & Cryptography', u:L('dm','08-number-theory-and-cryptography.html')},
+     {t:'محاضرة ٩ · The Basics of Counting', u:L('dm','09-the-basics-of-counting.html')},
+     {t:'مراجعة سريعة ١–٥ + سكاشن المتقطعة', u:Q.dm, n:'المتقطعة رياضة: الحل أهم من القراءة'}
+   ]},
+
+  {d:'2027-01-12', day:'الثلاثاء ١٢ يناير', type:'exam', hrs:'٢ س',
+   title:'امتحان رياضيات متقطعة · ١٠–١٢', sub:'بالليل تراسل بيانات محاضرات ٢ و٣',
+   items:[
+     {t:'امتحان المتقطعة', n:'١٠:٠٠ لـ ١٢:٠٠'},
+     {t:'بالليل: تراسل — محاضرة ٢ · Network Models', u:L('dc','02-network-models.html')},
+     {t:'بالليل: تراسل — محاضرة ٣ · The Physical Layer', u:L('dc','03-the-physical-layer.html')}
+   ]},
+
+  {d:'2027-01-13', day:'الأربعاء ١٣ يناير', type:'cram', hrs:'٦.٥ س',
+   title:'تراسل بيانات · محاضرات ٤–٩ + الشيتات', sub:'امتحانها بكرة — أطول يوم تاني',
+   items:[
+     {t:'محاضرة ٤ · Baseband Transmission Part 1', u:L('dc','04-baseband-transmission-part-1.html')},
+     {t:'محاضرة ٥ · Digital Transmission & Line Coding', u:L('dc','05-digital-transmission-and-line-coding.html')},
+     {t:'محاضرة ٦ · Multilevel, PCM & Transmission Modes', u:L('dc','06-multilevel-pcm-and-transmission-modes.html')},
+     {t:'محاضرة ٧ · Analog Transmission', u:L('dc','07-analog-transmission.html')},
+     {t:'محاضرة ٨ · Bandwidth Utilization', u:L('dc','08-bandwidth-utilization.html')},
+     {t:'محاضرة ٩ · Transmission Media', u:L('dc','09-transmission-media.html')},
+     {t:'الشيتات الـ٨ + نموذج فاينل واحد', u:Q.dc, n:'٣٠٤ سؤال في البنك — اعمل نموذج واحد بس كتجربة قبل الامتحان'}
+   ]},
+
+  {d:'2027-01-14', day:'الخميس ١٤ يناير', type:'exam', hrs:'٢ س',
+   title:'امتحان تراسل بيانات · ١٠–١٢', sub:'بالليل هياكل البيانات تبدأ',
+   items:[
+     {t:'امتحان التراسل', n:'١٠:٠٠ لـ ١٢:٠٠'},
+     {t:'بالليل: هياكل — محاضرة ١ · Introduction', u:L('dsa','01-introduction.html')},
+     {t:'بالليل: هياكل — محاضرة ٢ · Arrays & Linked Lists', u:L('dsa','02-arrays-and-linked-lists.html')}
+   ]},
+
+  {d:'2027-01-15', day:'الجمعة ١٥ يناير', type:'study', hrs:'٤.٥ س',
+   title:'هياكل البيانات · محاضرات ٣–٥ و٧', sub:'آخر مادة، ومعاك يومين ونص',
+   items:[
+     {t:'محاضرة ٣ · Linked Lists', u:L('dsa','03-linked-lists.html')},
+     {t:'محاضرة ٤ · Stacks', u:L('dsa','04-stacks.html')},
+     {t:'محاضرة ٥ · Queues', u:L('dsa','05-queues.html')},
+     {t:'محاضرة ٧ · Binary Trees', u:L('dsa','07-binary-trees.html'), n:'المحاضرة ٦ فاضية على الموقع — قولّي لو معاك ملفها'}
+   ]},
+
+  {d:'2027-01-16', day:'السبت ١٦ يناير', type:'study', hrs:'٥ س',
+   title:'هياكل البيانات · محاضرات ٨–١٠ + مراجعة', sub:'آخر يوم قبل آخر امتحان',
+   items:[
+     {t:'محاضرة ٨ · Trees', u:L('dsa','08-trees.html')},
+     {t:'محاضرة ٩ · Graphs', u:L('dsa','09-graphs.html')},
+     {t:'محاضرة ١٠ · Sorting Algorithms', u:L('dsa','10-sorting-algorithms.html')},
+     {t:'مراجعة سكاشن هياكل كلها', u:Q.dsa},
+     {t:'راجع التعقيد الزمني والـtraversals', n:'أكتر حاجة بتتسأل في المادة دي'}
+   ]},
+
+  {d:'2027-01-17', day:'الأحد ١٧ يناير', type:'exam', hrs:'—',
+   title:'امتحان هياكل البيانات · ١٠–١٢', sub:'آخر ورقة. بعدها ننام أسبوع',
+   items:[
+     {t:'امتحان هياكل البيانات', n:'١٠:٠٠ لـ ١٢:٠٠'}
+   ]}
+];
+
+const KEY = 'alpha-jan-plan-v1';
+const store = {
+  get(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } },
+  set(o){ try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){} }
+};
+let state = store.get();
+
+const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+const ar = n => String(n).replace(/\d/g, d => AR[+d]);
+const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+
+function itemId(di, ii){ return 'd' + di + 'i' + ii; }
+
+function render(){
+  const chips = document.getElementById('chips');
+  chips.innerHTML = EXAMS.map(e => `
+    <div class="chip">
+      <div class="d">${e.day}</div>
+      <div class="s">${e.s}</div>
+      <div class="t">١٠:٠٠ – ١٢:٠٠</div>
+    </div>`).join('');
+
+  const days = document.getElementById('days');
+  const jump = document.getElementById('jump');
+  const t = todayISO();
+  days.innerHTML = '';
+  jump.innerHTML = '';
+
+  PLAN.forEach((day, di) => {
+    const isToday = day.d === t;
+    const allDone = day.items.every((_, ii) => state[itemId(di, ii)]);
+    const card = document.createElement('section');
+    card.className = 'day' + (isToday ? ' today' : '') + (allDone ? ' done' : '');
+    card.id = 'day-' + day.d;
+
+    const badge = day.type === 'exam' ? '<span class="badge b-exam">امتحان</span>'
+      : day.type === 'review' ? '<span class="badge b-rev">مراجعة</span>'
+      : day.type === 'cram' ? '<span class="badge b-cram">يوم ضغط</span>' : '';
+
+    card.innerHTML = `
+      <div class="dhead">
+        <div class="date">${day.day}</div>
+        <div class="ttl">
+          <h3>${day.title}</h3>
+          <div class="sub">${day.sub || ''}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end">
+          ${badge}
+          <span class="badge b-hrs">${day.hrs}</span>
+        </div>
+      </div>
+      <ul class="items"></ul>`;
+
+    const ul = card.querySelector('ul.items');
+    day.items.forEach((it, ii) => {
+      const id = itemId(di, ii);
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <label class="it${state[id] ? ' checked' : ''}">
+          <span class="cb">
+            <input type="checkbox" data-id="${id}" ${state[id] ? 'checked' : ''}>
+            <span class="box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          </span>
+          <span class="txt">${it.u ? `<a href="${it.u}" target="_blank" rel="noopener">${it.t}</a>` : it.t}
+          ${it.n ? `<span class="note">${it.n}</span>` : ''}</span>
+        </label>`;
+      ul.appendChild(li);
+    });
+
+    days.appendChild(card);
+
+    const j = document.createElement('a');
+    j.href = '#day-' + day.d;
+    j.textContent = day.day.replace('ال', '').trim().split(' ')[0] + ' ' + day.day.split(' ')[1];
+    if (isToday) j.className = 'on';
+    jump.appendChild(j);
+  });
+
+  days.querySelectorAll('input[type=checkbox]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      state[cb.dataset.id] = cb.checked;
+      if (!cb.checked) delete state[cb.dataset.id];
+      store.set(state);
+      update();
+      cb.closest('.it').classList.toggle('checked', cb.checked);
+    });
+  });
+  update();
+}
+
+function update(){
+  let total = 0, done = 0;
+  PLAN.forEach((d, di) => d.items.forEach((_, ii) => { total++; if (state[itemId(di, ii)]) done++; }));
+  const pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById('pct').textContent = ar(pct) + '٪';
+  const c = document.getElementById('prog');
+  c.setAttribute('stroke-dashoffset', String(113.1 * (1 - pct / 100)));
+
+  const t = todayISO();
+  const nextExam = EXAMS.find(e => e.d >= t);
+  const l1 = document.getElementById('l1');
+  const l2 = document.getElementById('l2');
+  if (nextExam) {
+    const days = Math.round((new Date(nextExam.d + 'T00:00:00') - new Date(t + 'T00:00:00')) / 86400000);
+    l1.textContent = days === 0 ? 'امتحان ' + nextExam.s + ' النهاردة' : 'فاضل ' + ar(days) + ' يوم على ' + nextExam.s;
+    l2.textContent = ar(done) + ' من ' + ar(total) + ' مهمة خلصت';
+  } else {
+    l1.textContent = 'خلصت كل الامتحانات';
+    l2.textContent = ar(done) + ' من ' + ar(total) + ' مهمة خلصت';
+  }
+}
+
+document.getElementById('reset').addEventListener('click', () => {
+  if (!confirm('تحب تمسح كل علامات التقدم وتبدأ من الأول؟')) return;
+  state = {}; store.set(state); render();
+});
+
+render();
+const t = todayISO();
+const todayCard = document.getElementById('day-' + t);
+if (todayCard) setTimeout(() => todayCard.scrollIntoView({block:'start'}), 60);
+</script>
+</body>
+</html>
